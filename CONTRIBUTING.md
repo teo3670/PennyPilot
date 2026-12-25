@@ -3,7 +3,7 @@
 
 Thanks for your interest in contributing to PennyPilot!
 
-Contributions of all kinds are welcome, whether you're fixing a bug, improving an existing feature, or suggesting something new. By participating, you agree to follow the project's code of conduct.
+Contributions of all kinds are welcome, whether you're fixing a bug, improving an existing feature, or suggesting something new. By participating, you agree to follow the project's [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## How to Contribute
 
