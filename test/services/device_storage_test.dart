@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:isar_community/isar.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pennypilot/src/data/database/app_database.dart' as drift;
@@ -15,6 +14,8 @@ import 'package:pennypilot/src/services/backup_service.dart';
 import 'package:pennypilot/src/services/privacy_service.dart';
 import 'package:pennypilot/src/presentation/providers/privacy_provider.dart';
 import 'package:pennypilot/src/presentation/widgets/biometric_gate.dart';
+
+import '../support/isar_core.dart';
 
 class SandboxPaths extends PathProviderPlatform {
   final String dir;
@@ -100,7 +101,7 @@ void main() {
     final folder = await Directory.systemTemp.createTemp('pilot-local-check');
     final original = PathProviderPlatform.instance;
     PathProviderPlatform.instance = SandboxPaths(folder.path);
-    await Isar.initializeIsarCore(download: true);
+    await initializeIsarForTests();
     final db = await DatabaseService(folder.path).db;
     final scans = drift.AppDatabase();
     try {

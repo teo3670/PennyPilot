@@ -15,6 +15,8 @@ import 'package:pennypilot/src/services/receipt_extraction_service.dart';
 import 'package:pennypilot/src/services/subscription_intelligence_service.dart';
 import 'email_service_test.dart' show MockAuthService, MockPrivacyService;
 
+import '../support/isar_core.dart';
+
 void main() {
   const account = MailAccount(MailProvider.gmail, 'reader@example.com');
   late Directory dir;
@@ -27,7 +29,7 @@ void main() {
   final mail = ReceiptMail('one', 'Netflix <billing@netflix.com>',
       'Your receipt', 'Subscription 11.50\nTotal 12,49 €\nSave €3.00', day);
   setUpAll(() async {
-    await Isar.initializeIsarCore(download: true);
+    await initializeIsarForTests();
   });
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('pilot_mail');

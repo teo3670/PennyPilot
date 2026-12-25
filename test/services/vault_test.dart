@@ -13,13 +13,15 @@ import 'package:pennypilot/src/data/local/vault.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:pennypilot/src/services/budget_service.dart';
 
+import '../support/isar_core.dart';
+
 void main() {
   final library = Platform.environment['SQLCIPHER_LIBRARY'];
   final key = 'a' * 64;
   group('Encrypted Android storage', () {
     setUpAll(() async {
       open.overrideForAll(() => DynamicLibrary.open(library!));
-      await Isar.initializeIsarCore(download: true);
+      await initializeIsarForTests();
     });
     late Directory dir;
     setUp(() async {

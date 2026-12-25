@@ -4,12 +4,14 @@ import 'package:pennypilot/src/data/models/subscription_model.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:pennypilot/src/services/subscription_intelligence_service.dart';
 
+import '../support/isar_core.dart';
+
 void main() {
   late Isar isar;
   late SubscriptionIntelligenceService service;
 
   setUp(() async {
-    await Isar.initializeIsarCore(download: true);
+    await initializeIsarForTests();
     isar = await Isar.open(
       [SubscriptionModelSchema, TransactionModelSchema],
       directory: '.',

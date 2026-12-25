@@ -6,13 +6,15 @@ import 'package:pennypilot/src/data/models/budget_model.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:pennypilot/src/data/models/subscription_model.dart';
 
+import '../support/isar_core.dart';
+
 void main() {
   late Isar isar;
   late BudgetService service;
   late Directory tempDir;
 
   setUp(() async {
-    await Isar.initializeIsarCore(download: true);
+    await initializeIsarForTests();
     tempDir = await Directory.systemTemp.createTemp('pennypilot_budget_test');
     isar = await Isar.open(
       [

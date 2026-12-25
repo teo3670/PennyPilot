@@ -5,13 +5,15 @@ import 'package:pennypilot/src/data/local/database_service.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:pennypilot/src/data/models/category_model.dart';
 
+import '../support/isar_core.dart';
+
 void main() {
   late DatabaseService service;
   late Isar isar;
   late Directory tempDir;
 
   setUpAll(() async {
-    await Isar.initializeIsarCore(download: true);
+    await initializeIsarForTests();
   });
 
   setUp(() async {
