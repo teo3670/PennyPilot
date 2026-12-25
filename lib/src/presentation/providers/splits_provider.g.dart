@@ -40,21 +40,15 @@ class SplitsForTransactionFamily extends Family<AsyncValue<List<Split>>> {
   const SplitsForTransactionFamily();
 
   /// See also [splitsForTransaction].
-  SplitsForTransactionProvider call(
-    int transactionId,
-  ) {
-    return SplitsForTransactionProvider(
-      transactionId,
-    );
+  SplitsForTransactionProvider call(int transactionId) {
+    return SplitsForTransactionProvider(transactionId);
   }
 
   @override
   SplitsForTransactionProvider getProviderOverride(
     covariant SplitsForTransactionProvider provider,
   ) {
-    return call(
-      provider.transactionId,
-    );
+    return call(provider.transactionId);
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -76,24 +70,20 @@ class SplitsForTransactionFamily extends Family<AsyncValue<List<Split>>> {
 class SplitsForTransactionProvider
     extends AutoDisposeStreamProvider<List<Split>> {
   /// See also [splitsForTransaction].
-  SplitsForTransactionProvider(
-    int transactionId,
-  ) : this._internal(
-          (ref) => splitsForTransaction(
-            ref as SplitsForTransactionRef,
-            transactionId,
-          ),
-          from: splitsForTransactionProvider,
-          name: r'splitsForTransactionProvider',
-          debugGetCreateSourceHash:
-              const bool.fromEnvironment('dart.vm.product')
-                  ? null
-                  : _$splitsForTransactionHash,
-          dependencies: SplitsForTransactionFamily._dependencies,
-          allTransitiveDependencies:
-              SplitsForTransactionFamily._allTransitiveDependencies,
-          transactionId: transactionId,
-        );
+  SplitsForTransactionProvider(int transactionId)
+    : this._internal(
+        (ref) =>
+            splitsForTransaction(ref as SplitsForTransactionRef, transactionId),
+        from: splitsForTransactionProvider,
+        name: r'splitsForTransactionProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$splitsForTransactionHash,
+        dependencies: SplitsForTransactionFamily._dependencies,
+        allTransitiveDependencies:
+            SplitsForTransactionFamily._allTransitiveDependencies,
+        transactionId: transactionId,
+      );
 
   SplitsForTransactionProvider._internal(
     super._createNotifier, {
@@ -145,6 +135,8 @@ class SplitsForTransactionProvider
   }
 }
 
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
 mixin SplitsForTransactionRef on AutoDisposeStreamProviderRef<List<Split>> {
   /// The parameter `transactionId` of this provider.
   int get transactionId;
@@ -166,15 +158,15 @@ String _$splitNotifierHash() => r'458dd04385f6f8fc82310578893fa461d220521f';
 @ProviderFor(SplitNotifier)
 final splitNotifierProvider =
     AutoDisposeAsyncNotifierProvider<SplitNotifier, void>.internal(
-  SplitNotifier.new,
-  name: r'splitNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$splitNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      SplitNotifier.new,
+      name: r'splitNotifierProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$splitNotifierHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$SplitNotifier = AutoDisposeAsyncNotifier<void>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

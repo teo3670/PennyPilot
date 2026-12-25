@@ -13,12 +13,15 @@ String _$budgetsHash() => r'963b4502b55ab1329cc709e16c73856b7bfc5afb';
 final budgetsProvider = AutoDisposeStreamProvider<List<Budget>>.internal(
   budgets,
   name: r'budgetsProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$budgetsHash,
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$budgetsHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
 typedef BudgetsRef = AutoDisposeStreamProviderRef<List<Budget>>;
 String _$budgetNotifierHash() => r'5c182362e3128e3f0e3a339fd112f7924913232c';
 
@@ -26,15 +29,15 @@ String _$budgetNotifierHash() => r'5c182362e3128e3f0e3a339fd112f7924913232c';
 @ProviderFor(BudgetNotifier)
 final budgetNotifierProvider =
     AutoDisposeAsyncNotifierProvider<BudgetNotifier, void>.internal(
-  BudgetNotifier.new,
-  name: r'budgetNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$budgetNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      BudgetNotifier.new,
+      name: r'budgetNotifierProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$budgetNotifierHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$BudgetNotifier = AutoDisposeAsyncNotifier<void>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -17,8 +17,10 @@ dependencies:
 
   flutter_hooks: ^0.21.1
   riverpod_annotation: ^2.6.1
-  drift: 2.18.0
-  sqlite3: ^2.4.5
+  drift: ^2.28.2
+  # Stay on 2.x. sqlite3 3.x removes package:sqlite3/open.dart, which loads
+  # SQLCipher on Android. That also caps drift at 2.31.
+  sqlite3: ^2.9.4
   isar_community: 3.4.1
   isar_community_flutter_libs: 3.4.1
   path_provider: ^2.1.1
@@ -64,14 +66,16 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.4.6
+  build_runner: ^2.5.4
   mocktail: ^1.0.4
   path_provider_platform_interface: ^2.1.2
-  riverpod_generator: ^2.4.0
-  drift_dev: 2.18.0
-  json_serializable: ^6.8.0
+  riverpod_generator: ^2.6.5
+  drift_dev: 2.28.0
+  json_serializable: ^6.9.5
   flutter_launcher_icons: ^0.14.4
-  analyzer: ^5.13.0
+  # Newer 7.x releases crash on the Flutter 3.50 SDK during code generation
+  # and riverpod_generator 2.x does not support 8.x.
+  analyzer: 7.3.0
 
 
 flutter:

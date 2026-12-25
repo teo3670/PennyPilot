@@ -12,15 +12,17 @@ String _$allSubscriptionsHash() => r'830eb548f5098585cf726b4ce6e8515d156809a4';
 @ProviderFor(allSubscriptions)
 final allSubscriptionsProvider =
     AutoDisposeStreamProvider<List<Subscription>>.internal(
-  allSubscriptions,
-  name: r'allSubscriptionsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$allSubscriptionsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      allSubscriptions,
+      name: r'allSubscriptionsProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$allSubscriptionsHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
 typedef AllSubscriptionsRef = AutoDisposeStreamProviderRef<List<Subscription>>;
 String _$monthlySubscriptionTotalHash() =>
     r'1dff3ec9e0617ea48091910027c472589a7426ad';
@@ -29,15 +31,17 @@ String _$monthlySubscriptionTotalHash() =>
 @ProviderFor(monthlySubscriptionTotal)
 final monthlySubscriptionTotalProvider =
     AutoDisposeStreamProvider<double>.internal(
-  monthlySubscriptionTotal,
-  name: r'monthlySubscriptionTotalProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$monthlySubscriptionTotalHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      monthlySubscriptionTotal,
+      name: r'monthlySubscriptionTotalProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$monthlySubscriptionTotalHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
 typedef MonthlySubscriptionTotalRef = AutoDisposeStreamProviderRef<double>;
 String _$subscriptionManagementHash() =>
     r'd7c656a10d41d95a70d2c19b0b5b8aa5dda75e97';
@@ -46,15 +50,15 @@ String _$subscriptionManagementHash() =>
 @ProviderFor(SubscriptionManagement)
 final subscriptionManagementProvider =
     AutoDisposeAsyncNotifierProvider<SubscriptionManagement, void>.internal(
-  SubscriptionManagement.new,
-  name: r'subscriptionManagementProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$subscriptionManagementHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      SubscriptionManagement.new,
+      name: r'subscriptionManagementProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$subscriptionManagementHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$SubscriptionManagement = AutoDisposeAsyncNotifier<void>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
