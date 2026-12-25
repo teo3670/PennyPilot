@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:pennypilot/src/core/theme/app_theme.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/app_state_provider.dart';
 
 /// Widget to display currency amounts with proper formatting

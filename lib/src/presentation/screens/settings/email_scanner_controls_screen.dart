@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/data_providers.dart';
 import 'package:pennypilot/src/presentation/providers/database_provider.dart';
 import 'package:pennypilot/src/presentation/widgets/status_dialogs.dart';

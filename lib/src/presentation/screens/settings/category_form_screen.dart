@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/data/models/category_model.dart';
 import 'package:pennypilot/src/helpers/icon_helper.dart';
 import 'package:pennypilot/src/presentation/providers/data_providers.dart';

@@ -1,7 +1,7 @@
 import 'presentation/widgets/home_publisher.dart';
 import 'presentation/widgets/biometric_gate.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/core/theme/app_theme.dart';
 import 'package:pennypilot/src/presentation/providers/theme_provider.dart';
 import 'presentation/providers/app_state_provider.dart';

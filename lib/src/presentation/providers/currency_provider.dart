@@ -1,5 +1,5 @@
 import 'privacy_provider.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/services/currency_api_service.dart';
 
 final currencyApiServiceProvider = Provider<CurrencyApiService>((ref) {

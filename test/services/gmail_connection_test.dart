@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:enough_mail/enough_mail.dart' as imap;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';

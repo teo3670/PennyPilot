@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../data/defaults/default_categories.dart';
 import '../../data/models/category_model.dart';
 import '../../localization/generated/app_localizations.dart';

@@ -10,7 +10,7 @@ import 'package:pennypilot/src/presentation/screens/converter/converter_screen.d
 import 'package:pennypilot/src/presentation/screens/settings/privacy_audit_screen.dart';
 import 'package:pennypilot/src/presentation/screens/settings/email_scanner_controls_screen.dart';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/theme_provider.dart';
 import 'package:pennypilot/src/presentation/widgets/status_dialogs.dart';
 import 'package:pennypilot/src/services/auth_service.dart';

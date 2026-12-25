@@ -1,6 +1,6 @@
 import '../../widgets/renewal_settings.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/privacy_provider.dart';
 import 'package:pennypilot/src/presentation/providers/backup_provider.dart';
 import 'package:pennypilot/src/services/auth_service.dart';

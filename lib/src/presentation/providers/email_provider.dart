@@ -1,5 +1,5 @@
 import 'app_state_provider.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/services/email_service.dart';
 import 'package:pennypilot/src/services/auth_service.dart';
 import 'package:pennypilot/src/presentation/providers/data_providers.dart';

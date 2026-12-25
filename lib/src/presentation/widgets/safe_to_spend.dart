@@ -1,6 +1,6 @@
 import '../../core/parse_amount.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../providers/budget_provider.dart';
 import '../providers/app_state_provider.dart';
 import 'transaction_card.dart';

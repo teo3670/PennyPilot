@@ -1,6 +1,6 @@
 import '../../widgets/transaction_card.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../providers/database_provider.dart';
 import '../../../data/database/app_database.dart';
 import 'package:pennypilot/src/presentation/widgets/shadcn_card.dart';

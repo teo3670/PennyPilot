@@ -12,7 +12,7 @@ import 'package:pennypilot/src/presentation/screens/transactions/edit_transactio
 import 'package:pennypilot/src/presentation/screens/transactions/split_transaction_sheet.dart';
 import 'package:intl/intl.dart';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/transaction_provider.dart';
 
 final _lineItems = StreamProvider.autoDispose

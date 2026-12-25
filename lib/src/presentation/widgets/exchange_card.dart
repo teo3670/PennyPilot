@@ -7,7 +7,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../services/ledger_exchange.dart';
 import '../providers/database_provider.dart';
 import '../providers/ledger_provider.dart';
