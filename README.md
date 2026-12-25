@@ -22,7 +22,7 @@ A local-first personal finance app built with Flutter. Runs on-device AI to scan
 
 ```bash
 # Clone
-git clone https://github.com/Its-Juice/PennyPilot.git
+git clone https://github.com/gkapelakos/PennyPilot.git
 
 # Install dependencies
 flutter pub get

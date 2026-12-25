@@ -65,7 +65,7 @@ Follow the official [Effective Dart Style Guide](https://dart.dev/guides/languag
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Its-Juice/PennyPilot.git
+git clone https://github.com/gkapelakos/PennyPilot.git
 cd PennyPilot
 ```
 
@@ -96,12 +96,14 @@ PennyPilot uses `flutter_localizations` and `.arb` files for translations.
 
 To add a new language:
 
-1. Create an `app_xx.arb` file in `lib/src/localization/l10n/`, replacing `xx` with the appropriate language code.
-2. Copy the keys from `app_en.arb` and provide the translations.
+1. Create an `app_xx.arb` file in `lib/src/l10n/`, replacing `xx` with the appropriate language code.
+2. Copy the keys from `app_en.arb` in the same folder and provide the translations.
 3. Run the localization generator:
 
 ```bash
 flutter gen-l10n
 ```
+
+The Dart output is written to `lib/src/localization/generated/`. Never edit those files by hand. Both paths are configured in `l10n.yaml`.
 
 Thanks for helping improve PennyPilot. Contributions are appreciated.
