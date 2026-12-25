@@ -21,7 +21,7 @@ class DetailsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final textScale = MediaQuery.textScaleFactorOf(context);
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     final maxLines = textScale > 1.2 ? 2 : 1;
 
     return Padding(

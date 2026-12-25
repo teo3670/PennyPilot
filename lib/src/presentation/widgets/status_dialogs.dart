@@ -20,8 +20,8 @@ Future<void> runMailScan(BuildContext context, WidgetRef ref,
     final accounts = await ref.read(authServiceProvider.future);
     if (!context.mounted) return;
     if (accounts.isEmpty) {
-      await Navigator.of(context)
-          .push(MaterialPageRoute(builder: (_) => const ConnectEmailScreen()));
+      await Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const ConnectEmailScreen()));
       return;
     }
     final service = ref.read(emailServiceProvider);

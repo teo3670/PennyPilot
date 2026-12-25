@@ -192,7 +192,7 @@ class _SubscriptionsState extends ConsumerState<SubscriptionsScreen> {
                                                 style: theme
                                                     .textTheme.titleMedium))),
                                     onTap: () => Navigator.push(context,
-                                        MaterialPageRoute(builder: (_) => SubscriptionDetailsScreen(subscription: s)))),
+                                        MaterialPageRoute<void>(builder: (_) => SubscriptionDetailsScreen(subscription: s)))),
                             ],
                           ])));
             }));

@@ -92,16 +92,20 @@ JSON Response:
         return null;
       }
 
-      final Map<String, dynamic> data = jsonDecode(jsonMatch);
+      final Map<String, dynamic> data =
+          jsonDecode(jsonMatch) as Map<String, dynamic>;
 
       return LLMExtractionResult(
         merchant: data['merchant'] as String?,
         amount: (data['amount'] as num?)?.toDouble(),
-        date: data['date'] != null ? DateTime.tryParse(data['date']) : null,
+        date: data['date'] != null
+            ? DateTime.tryParse(data['date'] as String)
+            : null,
         currency: data['currency'] as String?,
         tax: (data['tax'] as num?)?.toDouble(),
-        items: (data['items'] as List?)
-            ?.map(
+        items: (data['items'] as List<dynamic>?)
+            ?.cast<Map<String, dynamic>>()
+            .map(
               (e) => {
                 'description': e['description'] as String? ?? '',
                 'price': (e['price'] as num?)?.toDouble() ?? 0.0,
@@ -109,7 +113,8 @@ JSON Response:
             )
             .toList(),
         paymentMethod: data['payment_method'] as String?,
-        category: (data['categories'] as List?)?.firstOrNull as String?,
+        category:
+            (data['categories'] as List<dynamic>?)?.firstOrNull as String?,
       );
     } catch (e) {
       _logger.warning('Failed to parse LLM response: $e\nResponse: $response');

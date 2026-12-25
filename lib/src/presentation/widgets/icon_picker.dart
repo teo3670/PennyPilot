@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pennypilot/src/helpers/icon_helper.dart';
 
 class IconPicker extends StatelessWidget {
-  final Function(String) onIconSelected;
+  final ValueChanged<String> onIconSelected;
 
   const IconPicker({super.key, required this.onIconSelected});
 

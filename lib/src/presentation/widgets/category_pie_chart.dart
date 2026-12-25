@@ -1,3 +1,4 @@
+import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -100,10 +101,10 @@ class _CategoryPieChartState extends ConsumerState<CategoryPieChart> {
   }
 
   Map<String, _CategoryData> _processData(
-      List<dynamic> transactions, List<CategoryModel> categories) {
+      List<TransactionModel> transactions, List<CategoryModel> categories) {
     final Map<String, _CategoryData> result = {};
 
-    for (var t in transactions) {
+    for (final t in transactions) {
       if (t.categoryId == null) continue;
 
       final category = categories.firstWhere(

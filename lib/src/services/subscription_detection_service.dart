@@ -30,7 +30,7 @@ class SubscriptionDetectionService extends _$SubscriptionDetectionService {
     // Prepare input (example: [merchant_hash, amount, ...history])
     // This is a placeholder for the actual model input format
     final input = [0.0, amount, ...history];
-    final output = List<double>.filled(1, 0).reshape([1, 1]);
+    final output = [List<double>.filled(1, 0)];
 
     _interpreter!.run(input, output);
 

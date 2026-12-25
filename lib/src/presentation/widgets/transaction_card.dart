@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'category_symbol.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -49,12 +50,12 @@ class TransactionCard extends StatelessWidget {
         if (model != null) {
           Navigator.push(
               context,
-              MaterialPageRoute(
+              MaterialPageRoute<void>(
                   builder: (_) =>
                       TransactionDetailsScreen(transaction: model)));
           return;
         }
-        showModalBottomSheet<void>(
+        unawaited(showModalBottomSheet<void>(
             context: context,
             showDragHandle: true,
             useSafeArea: true,
@@ -76,7 +77,7 @@ class TransactionCard extends StatelessWidget {
                             Text(entry.notes!),
                         ],
                       )),
-                ));
+                )));
       },
     );
   }

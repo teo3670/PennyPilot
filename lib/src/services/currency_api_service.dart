@@ -14,9 +14,9 @@ class CurrencyApiService {
           .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final data = json.decode(response.body) as Map<String, dynamic>;
         if (data['result'] == 'success') {
-          return data['rates'];
+          return data['rates'] as Map<String, dynamic>;
         } else {
           throw Exception(
               'Failed to load exchange rates: API result was not "success"');

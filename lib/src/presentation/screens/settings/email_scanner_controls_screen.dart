@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:isar_community/isar.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -60,7 +61,7 @@ class _EmailScannerControlsScreenState
               action: FilledButton.icon(
                 onPressed: () {
                   Navigator.of(context).push(
-                    MaterialPageRoute(
+                    MaterialPageRoute<void>(
                       builder: (context) => const ConnectEmailScreen(),
                     ),
                   );
@@ -429,7 +430,7 @@ class _EmailScannerControlsScreenState
     final controller = TextEditingController(text: sender.userNotes);
     bool isSaving = false;
 
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
@@ -496,11 +497,11 @@ class _EmailScannerControlsScreenState
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _showHelpDialog(BuildContext context) {
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.help_outline, size: 32),
@@ -552,6 +553,6 @@ class _EmailScannerControlsScreenState
           ),
         ],
       ),
-    );
+    ));
   }
 }

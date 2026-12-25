@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,18 +60,18 @@ class _OverviewState extends ConsumerState<OverviewTab> {
               onSelected: (action) {
                 switch (action) {
                   case _Action.addBill:
-                    showModalBottomSheet<void>(
+                    unawaited(showModalBottomSheet<void>(
                         context: context,
                         useRootNavigator: true,
                         isScrollControlled: true,
                         useSafeArea: true,
-                        builder: (_) => const AddSubscriptionSheet());
+                        builder: (_) => const AddSubscriptionSheet()));
                   case _Action.budget:
-                    editMonthlyBudget(context, ref);
+                    unawaited(editMonthlyBudget(context, ref));
                   case _Action.connect:
-                    context.push('/connect-email');
+                    unawaited(context.push('/connect-email'));
                   case _Action.scan:
-                    runMailScan(context, ref);
+                    unawaited(runMailScan(context, ref));
                 }
               }),
         ]),
@@ -100,7 +101,7 @@ class _OverviewState extends ConsumerState<OverviewTab> {
                             final total = Totals.group(rows)[code] ?? Totals();
                             void showEntries([bool? income]) => Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                MaterialPageRoute<void>(
                                     builder: (_) => TransactionsScreen(
                                         range: range,
                                         currency: code,
@@ -139,7 +140,7 @@ class _OverviewState extends ConsumerState<OverviewTab> {
                                                     vertical: 15)),
                                             onPressed: () => Navigator.push(
                                                 context,
-                                                MaterialPageRoute(
+                                                MaterialPageRoute<void>(
                                                     builder: (_) =>
                                                         const ReceiptScanScreen())),
                                             icon: const Icon(
@@ -214,7 +215,7 @@ class _OverviewState extends ConsumerState<OverviewTab> {
                                                   theme.textTheme.titleMedium),
                                       onTap: () => Navigator.push(
                                           context,
-                                          MaterialPageRoute(
+                                          MaterialPageRoute<void>(
                                               builder: (_) =>
                                                   SubscriptionDetailsScreen(
                                                       subscription: bill)))),

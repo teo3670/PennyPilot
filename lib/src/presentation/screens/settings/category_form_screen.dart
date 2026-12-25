@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -141,7 +142,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
-                      showDialog(
+                      unawaited(showDialog<void>(
                         context: context,
                         builder: (context) => AlertDialog(
                           title: const Text('Pick an icon'),
@@ -154,7 +155,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                             ),
                           ),
                         ),
-                      );
+                      ));
                     },
                     child: Icon(IconHelper.getIconData(_icon)),
                   ),
@@ -167,7 +168,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                   const Spacer(),
                   GestureDetector(
                     onTap: () {
-                      showDialog(
+                      unawaited(showDialog<void>(
                         context: context,
                         builder: (context) => AlertDialog(
                           title: const Text('Pick a color'),
@@ -185,7 +186,7 @@ class _CategoryFormScreenState extends ConsumerState<CategoryFormScreen> {
                             ),
                           ],
                         ),
-                      );
+                      ));
                     },
                     child: Container(
                       width: 40,

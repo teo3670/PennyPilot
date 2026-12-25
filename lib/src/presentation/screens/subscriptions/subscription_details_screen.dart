@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/data/models/subscription_model.dart';
@@ -195,7 +196,8 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
                     FutureBuilder<List<PriceChange>>(
                       future: _getPriceChanges(ref),
                       builder: (context, snapshot) {
-                        final textScale = MediaQuery.textScaleFactorOf(context);
+                        final textScale =
+                            MediaQuery.textScalerOf(context).scale(1);
                         final maxLines = textScale > 1.2 ? 2 : 1;
 
                         if (snapshot.hasError) {
@@ -316,7 +318,8 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
                     FutureBuilder<List<CycleChange>>(
                       future: _getCycleChanges(ref),
                       builder: (context, snapshot) {
-                        final textScale = MediaQuery.textScaleFactorOf(context);
+                        final textScale =
+                            MediaQuery.textScalerOf(context).scale(1);
                         final maxLines = textScale > 1.2 ? 2 : 1;
 
                         if (snapshot.hasError) {
@@ -505,7 +508,7 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
     final amountController =
         TextEditingController(text: subscription.amount.toString());
 
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) {
         bool isLoading = false;
@@ -591,11 +594,11 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
     ).then((_) {
       nameController.dispose();
       amountController.dispose();
-    });
+    }));
   }
 
   void _showCancelDialog(BuildContext context, WidgetRef ref) {
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) {
         bool isLoading = false;
@@ -662,13 +665,13 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
           ),
         );
       },
-    );
+    ));
   }
 
   void _showNoteDialog(BuildContext context, WidgetRef ref) {
     final noteController = TextEditingController(text: subscription.notes);
 
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) {
         bool isLoading = false;
@@ -739,6 +742,6 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
       },
     ).then((_) {
       noteController.dispose();
-    });
+    }));
   }
 }

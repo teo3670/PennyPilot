@@ -109,7 +109,7 @@ class _PremiumOCRScannerState extends ConsumerState<PremiumOCRScanner> {
                     final image = await picker.pickImage(
                       source: ImageSource.camera,
                     );
-                    if (image != null) _processImage(image);
+                    if (image != null) await _processImage(image);
                   },
                 ),
                 _buildActionButton(
@@ -120,7 +120,7 @@ class _PremiumOCRScannerState extends ConsumerState<PremiumOCRScanner> {
                     final image = await picker.pickImage(
                       source: ImageSource.gallery,
                     );
-                    if (image != null) _processImage(image);
+                    if (image != null) await _processImage(image);
                   },
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
@@ -28,7 +29,7 @@ class _SplitTransactionSheetState extends ConsumerState<SplitTransactionSheet> {
   void initState() {
     super.initState();
     if (widget.transaction.hasSplits) {
-      _loadSplits();
+      unawaited(_loadSplits());
     }
     _participantControllers[0].text = 'Personal';
     _amountControllers[0].text = widget.transaction.amount.toString();

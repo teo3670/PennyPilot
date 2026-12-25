@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../providers/privacy_provider.dart';
@@ -21,7 +22,7 @@ class _BiometricGateState extends ConsumerState<BiometricGate>
     locked = ref.read(isBiometricEnabledProvider);
     if (locked) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unlock();
+        if (mounted) unawaited(unlock());
       });
     }
   }
@@ -39,7 +40,9 @@ class _BiometricGateState extends ConsumerState<BiometricGate>
         ref.read(isBiometricEnabledProvider)) {
       setState(() => locked = true);
     }
-    if (state == AppLifecycleState.resumed && locked) unlock();
+    if (state == AppLifecycleState.resumed && locked) {
+      unawaited(unlock());
+    }
   }
 
   Future<void> unlock() async {

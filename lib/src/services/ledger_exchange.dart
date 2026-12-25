@@ -45,9 +45,9 @@ abstract final class LedgerExchange {
   }
 
   static List<TransactionModel> decode(List<int> plain) {
-    final rows = jsonDecode(utf8.decode(plain)) as List;
+    final rows = jsonDecode(utf8.decode(plain)) as List<dynamic>;
     if (rows.length > 50000) throw const FormatException();
-    return rows.map((r) {
+    return rows.cast<Map<String, dynamic>>().map((r) {
       final t = TransactionModel()
         ..merchantName = r['merchant'] as String
         ..amount = (r['amount'] as num).toDouble()

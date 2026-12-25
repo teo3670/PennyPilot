@@ -34,8 +34,9 @@ class _ConverterState extends ConsumerState<CurrencyConverterScreen> {
                         child: Text(l.tryAgain))),
                 data: (rates) {
                   final options = {
-                    for (final code in rates.keys)
-                      if (rates[code] is num && rates[code] > 0) code: code
+                    for (final MapEntry(key: code, value: rate)
+                        in rates.entries)
+                      if (rate is num && rate > 0) code: code
                   };
                   if (!options.containsKey(from) || !options.containsKey(to)) {
                     return Center(child: Text(l.failedToLoad));

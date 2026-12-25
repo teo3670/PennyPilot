@@ -54,8 +54,8 @@ class AuthService extends AsyncNotifier<List<MailAccount>> {
         if (provider == MailProvider.outlook) {
           _client = record['client'] as String? ?? outlookClientId;
         }
-        result.add(MailAccount(provider, record['address'],
-            DateTime.tryParse(record['sync'] ?? '')));
+        result.add(MailAccount(provider, record['address'] as String,
+            DateTime.tryParse(record['sync'] as String? ?? '')));
       }
     }
     return result;

@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../widgets/choice_field.dart';
 import 'package:isar_community/isar.dart';
 import 'package:flutter/material.dart';
@@ -92,7 +93,7 @@ class _CategoryManagementScreenState
     String selectedIcon = '📁';
     String selectedColor = '#6750A4';
 
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
@@ -217,14 +218,14 @@ class _CategoryManagementScreenState
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _showAddMappingDialog(BuildContext context) {
     final merchantController = TextEditingController();
     int? selectedCategoryId;
 
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) {
@@ -293,7 +294,7 @@ class _CategoryManagementScreenState
           );
         },
       ),
-    );
+    ));
   }
 }
 

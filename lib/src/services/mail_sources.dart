@@ -205,6 +205,9 @@ class MailApi {
     }
   }
 
+  static List<Map<String, dynamic>> _rows(Object? value) =>
+      (value as List<dynamic>).cast<Map<String, dynamic>>();
+
   Stream<ReceiptMail> gmail({String? sender}) async* {
     String? page;
     var remaining = _limit;
@@ -216,7 +219,7 @@ class MailApi {
         'maxResults': '$remaining',
         if (page != null) 'pageToken': page
       }));
-      final entries = result['messages'] as List? ?? [];
+      final entries = _rows(result['messages'] ?? const <dynamic>[]);
       if (entries.isEmpty) return;
       for (final entry in entries) {
         final id = entry['id'] as String;
@@ -234,7 +237,7 @@ class MailApi {
     final path = '/v1.0/me/messages/${Uri.encodeComponent(id)}/attachments';
     final list = await _get(Uri.https(
         _host, path, {r'$select': 'id,contentType,size', r'$top': '10'}));
-    for (final a in list['value'] as List) {
+    for (final a in _rows(list['value'])) {
       if (a['contentType'] != 'application/pdf' ||
           (a['size'] as int) > 3000000) {
         continue;
@@ -259,27 +262,29 @@ class MailApi {
     var remaining = _limit;
     while (page != null) {
       final result = await _get(page);
-      final entries = result['value'] as List;
+      final entries = _rows(result['value']);
       if (entries.isEmpty) return;
       for (final entry in entries) {
-        final address = entry['from']?['emailAddress'];
-        final content = entry['body']?['content'] as String? ?? '';
+        final from = entry['from'] as Map<String, dynamic>?;
+        final address = from?['emailAddress'] as Map<String, dynamic>?;
+        final body = entry['body'] as Map<String, dynamic>?;
+        final content = body?['content'] as String? ?? '';
         Uint8List? pdf;
         if (entry['hasAttachments'] == true) {
           try {
-            pdf = await _attachment(entry['id']);
+            pdf = await _attachment(entry['id'] as String);
           } on MailFailure {
             /* Preserve readable message bodies. */
           } on FormatException {/* Invalid attachment. */}
         }
         yield ReceiptMail(
-            entry['id'],
+            entry['id'] as String,
             '${address?['name'] ?? ''} <${address?['address'] ?? ''}>',
-            entry['subject'] ?? '',
-            entry['body']?['contentType'] == 'html'
+            entry['subject'] as String? ?? '',
+            body?['contentType'] == 'html'
                 ? ReceiptMail._htmlText(content)
                 : content,
-            DateTime.parse(entry['receivedDateTime']).toLocal(),
+            DateTime.parse(entry['receivedDateTime'] as String).toLocal(),
             pdf: pdf);
         if (--remaining == 0) return;
       }

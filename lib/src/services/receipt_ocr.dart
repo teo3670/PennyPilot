@@ -64,7 +64,7 @@ Future<String> _recognize(String path, ReceiptScript script) async {
             'recognize', {'path': path, 'model': script.name});
     if (result is String) return result;
     return assembleRows([
-      for (final row in (result as List).cast<List>())
+      for (final row in (result as List<Object?>).cast<List<Object?>>())
         (
           text: row[0] as String,
           x: (row[1] as num).toDouble(),

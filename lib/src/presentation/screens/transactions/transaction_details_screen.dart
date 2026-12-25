@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:isar_community/isar.dart';
 import '../../../data/models/receipt_line_item_model.dart';
 import '../../providers/data_providers.dart'
@@ -521,14 +522,14 @@ class TransactionDetailsScreen extends ConsumerWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               onPressed: () {
-                showModalBottomSheet(
+                unawaited(showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
                   builder: (context) => SplitTransactionSheet(
                     transaction: transaction,
                   ),
-                );
+                ));
               },
               icon: const Icon(Icons.call_split),
               label: const Text('Split Bill'),

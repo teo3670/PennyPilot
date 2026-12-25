@@ -177,7 +177,7 @@ class _InsightsState extends ConsumerState<InsightsScreen> {
                                         style: theme.textTheme.titleMedium),
                                     onTap: () => Navigator.push(
                                         context,
-                                        MaterialPageRoute(
+                                        MaterialPageRoute<void>(
                                             builder: (_) => TransactionsScreen(
                                                 merchant: entry.key,
                                                 income: false,
@@ -222,7 +222,7 @@ class _SpendingCalendar extends StatelessWidget {
                       ? null
                       : () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                               builder: (_) => TransactionsScreen(
                                   range: DateTimeRange(start: date, end: date),
                                   currency: code,

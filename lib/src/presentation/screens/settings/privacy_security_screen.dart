@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../widgets/renewal_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -171,7 +172,7 @@ class PrivacySecurityScreen extends ConsumerWidget {
 
   void _showWipeConfirmation(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    showDialog(
+    unawaited(showDialog<void>(
       context: context,
       builder: (context) {
         bool isLoading = false;
@@ -252,6 +253,6 @@ class PrivacySecurityScreen extends ConsumerWidget {
           ),
         );
       },
-    );
+    ));
   }
 }

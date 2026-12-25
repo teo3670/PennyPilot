@@ -37,7 +37,7 @@ class ManageCategoriesScreen extends ConsumerWidget {
                       ),
                       onPressed: () {
                         Navigator.of(context).push(
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) =>
                                 CategoryFormScreen(category: category),
                           ),
@@ -98,7 +98,7 @@ class ManageCategoriesScreen extends ConsumerWidget {
                 ),
                 onTap: () {
                   Navigator.of(context).push(
-                    MaterialPageRoute(
+                    MaterialPageRoute<void>(
                       builder: (context) =>
                           CategoryFormScreen(category: category),
                     ),
@@ -114,7 +114,7 @@ class ManageCategoriesScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).push(
-            MaterialPageRoute(
+            MaterialPageRoute<void>(
               builder: (context) => const CategoryFormScreen(),
             ),
           );

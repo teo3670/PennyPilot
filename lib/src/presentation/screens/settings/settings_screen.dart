@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../widgets/renewal_settings.dart';
 import '../../providers/privacy_provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -37,7 +38,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    _checkForUpdates();
+    unawaited(_checkForUpdates());
   }
 
   Future<void> _checkForUpdates() async {
@@ -164,7 +165,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) => const ConnectEmailScreen(),
                           ),
                         ),
@@ -175,7 +176,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) =>
                                 const EmailScannerControlsScreen(),
                           ),
@@ -223,7 +224,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) =>
                                 const ManageCategoriesScreen(),
                           ),
@@ -235,7 +236,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) =>
                                 const CurrencyConverterScreen(),
                           ),
@@ -247,7 +248,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) => const PrivacySecurityScreen(),
                           ),
                         ),
@@ -258,7 +259,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) => const PrivacyAuditScreen(),
                           ),
                         ),
@@ -273,7 +274,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         title: Text(l10n.backups),
                         onTap: () => Navigator.push(
                           context,
-                          MaterialPageRoute(
+                          MaterialPageRoute<void>(
                             builder: (context) => const BackupScreen(),
                           ),
                         ),
@@ -384,9 +385,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
             selected: {themeMode.mode},
             onSelectionChanged: (Set<ThemeMode> newSelection) {
-              ref
+              unawaited(ref
                   .read(themeModeProvider.notifier)
-                  .setThemeMode(newSelection.first);
+                  .setThemeMode(newSelection.first));
             },
           ),
         ),

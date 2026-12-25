@@ -30,7 +30,7 @@ class CategoryBreakdown extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(
+                  MaterialPageRoute<void>(
                       builder: (_) => TransactionsScreen(
                           range: range,
                           category: item.key,

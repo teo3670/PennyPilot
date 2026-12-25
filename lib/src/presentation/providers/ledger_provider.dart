@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../data/database/app_database.dart' as db;
+import '../../data/models/category_model.dart';
 import '../../data/models/transaction_model.dart';
 import 'data_providers.dart' as local;
 import 'transactions_provider.dart' as receipts;
@@ -39,11 +40,13 @@ final ledgerProvider = Provider.autoDispose<AsyncValue<List<Entry>>>((ref) {
   final localRows = ref.watch(local.transactionsProvider);
   final scans = ref.watch(receipts.transactionsProvider);
   final names = <int, String>{
-    for (final c in ref.watch(local.categoriesProvider).valueOrNull ?? [])
+    for (final c in ref.watch(local.categoriesProvider).valueOrNull ??
+        const <CategoryModel>[])
       c.id: c.name
   };
   final scanNames = <int, String>{
-    for (final c in ref.watch(_receiptCategories).valueOrNull ?? [])
+    for (final c
+        in ref.watch(_receiptCategories).valueOrNull ?? const <db.Category>[])
       c.id: c.name
   };
   return localRows.when(

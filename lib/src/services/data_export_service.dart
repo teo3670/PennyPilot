@@ -15,7 +15,7 @@ class DataExportService {
     final transactions =
         await _isar.transactionModels.where().sortByDateDesc().findAll();
 
-    List<List<dynamic>> rows = [];
+    final List<List<dynamic>> rows = [];
 
     // Header
     rows.add([
@@ -46,7 +46,7 @@ class DataExportService {
       ]);
     }
 
-    String csvData = const ListToCsvConverter().convert(rows);
+    final String csvData = const ListToCsvConverter().convert(rows);
 
     final directory = await getTemporaryDirectory();
     final file = File(

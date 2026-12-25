@@ -53,7 +53,7 @@ class NearbyLedger {
   void close() {
     _closed = true;
     _peer?.destroy();
-    _server?.close();
+    unawaited(_server?.close());
   }
 
   Future<List<TransactionModel>> exchange(
