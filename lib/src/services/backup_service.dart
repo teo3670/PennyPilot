@@ -69,8 +69,8 @@ class BackupService {
       final csvFile = File('${tempDir.path}/pennypilot_transactions.csv');
       await csvFile.writeAsString(csvData);
 
-      await Share.shareXFiles([XFile(csvFile.path)],
-          text: 'PennyPilot Transactions CSV');
+      await SharePlus.instance.share(ShareParams(
+          files: [XFile(csvFile.path)], text: 'PennyPilot Transactions CSV'));
     } catch (e) {
       _logger.severe('CSV Export failed', e);
       rethrow;

@@ -204,9 +204,9 @@ class _Table<T> extends IsarCollection<T> {
     final args = <Object?>[];
     String bind(Object? value) {
       args.add(switch (value) {
-        DateTime d => d.microsecondsSinceEpoch,
-        Enum e => e.index,
-        bool b => b ? 1 : 0,
+        final DateTime d => d.microsecondsSinceEpoch,
+        final Enum e => e.index,
+        final bool b => b ? 1 : 0,
         _ => value,
       });
       return '?';

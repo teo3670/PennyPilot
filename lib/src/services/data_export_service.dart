@@ -54,11 +54,11 @@ class DataExportService {
 
     await file.writeAsString(csvData);
 
-    await Share.shareXFiles(
-      [XFile(file.path)],
+    await SharePlus.instance.share(ShareParams(
+      files: [XFile(file.path)],
       subject: 'PennyPilot Transaction Export',
       text: 'Exported transaction data from PennyPilot.',
-    );
+    ));
   }
 
   /// Export a summary JSON (for backup/import purposes)
