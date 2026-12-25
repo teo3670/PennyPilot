@@ -163,7 +163,7 @@ class _ReceiptScanScreenState extends ConsumerState<ReceiptScanScreen> {
                           height: 146,
                           fit: BoxFit.contain,
                           cacheHeight: 520,
-                          errorBuilder: (_, __, ___) =>
+                          errorBuilder: (_, _, _) =>
                               const Icon(Icons.broken_image_outlined)),
                       const Positioned(
                           bottom: 12,

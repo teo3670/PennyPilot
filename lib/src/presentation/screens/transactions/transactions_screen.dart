@@ -127,7 +127,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
       ),
       body: data.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => Center(child: Text(l.failedToLoad)),
+        error: (_, _) => Center(child: Text(l.failedToLoad)),
         data: (entries) {
           if (entries.isEmpty) {
             return Center(

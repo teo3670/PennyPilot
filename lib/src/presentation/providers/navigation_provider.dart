@@ -38,16 +38,16 @@ GoRouter router(RouterRef ref) {
         path: '/',
         builder: (context, state) => const WelcomeScreen(),
       ),
-      GoRoute(path: '/onboarding', redirect: (_, __) => '/'),
-      GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
+      GoRoute(path: '/onboarding', redirect: (_, _) => '/'),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
           path: '/connect-email',
-          builder: (_, __) => const ConnectEmailScreen()),
+          builder: (_, _) => const ConnectEmailScreen()),
       GoRoute(
           path: '/intelligence',
-          builder: (_, __) => const SubscriptionIntelligenceDashboard()),
+          builder: (_, _) => const SubscriptionIntelligenceDashboard()),
       StatefulShellRoute.indexedStack(
-        builder: (_, __, shell) => DashboardShell(shell: shell),
+        builder: (_, _, shell) => DashboardShell(shell: shell),
         branches: [
           for (final destination in const [
             ('/dashboard', OverviewTab()),
@@ -56,7 +56,7 @@ GoRouter router(RouterRef ref) {
             ('/insights', InsightsScreen()),
           ])
             StatefulShellBranch(routes: [
-              GoRoute(path: destination.$1, builder: (_, __) => destination.$2),
+              GoRoute(path: destination.$1, builder: (_, _) => destination.$2),
             ]),
         ],
       ),

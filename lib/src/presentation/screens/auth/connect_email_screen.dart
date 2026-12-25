@@ -110,7 +110,7 @@ class _ConnectState extends ConsumerState<ConnectEmailScreen> {
         appBar: AppBar(title: Text(l.accounts)),
         body: ref.watch(authServiceProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => Center(
+            error: (_, _) => Center(
                 child: FilledButton(
                     onPressed: () => ref.invalidate(authServiceProvider),
                     child: Text(l.tryAgain))),

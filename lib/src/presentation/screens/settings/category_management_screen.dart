@@ -251,7 +251,7 @@ class _CategoryManagementScreenState
                       options: {for (final c in categories) c.id: c.name},
                       onChanged: (v) => setState(() => selectedCategoryId = v)),
                   loading: () => const CircularProgressIndicator(),
-                  error: (_, __) => const Text('Error loading categories'),
+                  error: (_, _) => const Text('Error loading categories'),
                 ),
               ],
             ),

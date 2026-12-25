@@ -28,7 +28,7 @@ class _ConverterState extends ConsumerState<CurrencyConverterScreen> {
             ? Center(child: Text(l.localOnlyMode))
             : ref.watch(exchangeRatesProvider).when(
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, __) => Center(
+                error: (_, _) => Center(
                     child: FilledButton(
                         onPressed: () => ref.invalidate(exchangeRatesProvider),
                         child: Text(l.tryAgain))),

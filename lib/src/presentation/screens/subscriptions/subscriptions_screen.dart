@@ -69,7 +69,7 @@ class _SubscriptionsState extends ConsumerState<SubscriptionsScreen> {
         ]),
         body: ref.watch(subscriptionsProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => Center(child: Text(l.failedToLoad)),
+            error: (_, _) => Center(child: Text(l.failedToLoad)),
             data: (items) {
               final totals = monthlyBills(items);
               final filtered = items

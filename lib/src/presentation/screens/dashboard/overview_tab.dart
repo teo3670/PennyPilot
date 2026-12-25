@@ -87,7 +87,7 @@ class _OverviewState extends ConsumerState<OverviewTab> {
                               setState(() => selection = date)),
                       data.when(
                           loading: () => const LinearProgressIndicator(),
-                          error: (_, __) => Text(l.failedToLoad),
+                          error: (_, _) => Text(l.failedToLoad),
                           data: (all) {
                             final month = selectEntries(all, range: range);
                             final codes = {
@@ -171,7 +171,7 @@ class _OverviewState extends ConsumerState<OverviewTab> {
                         const SizedBox(height: 24),
                         ref.watch(subscriptionsProvider).when(
                             loading: () => const LinearProgressIndicator(),
-                            error: (_, __) => Text(l.failedToLoad),
+                            error: (_, _) => Text(l.failedToLoad),
                             data: (items) {
                               final bills = items
                                   .where((s) =>

@@ -30,7 +30,7 @@ class _InsightsState extends ConsumerState<InsightsScreen> {
         appBar: AppBar(title: Text(l.insights)),
         body: ref.watch(ledgerProvider).when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => Center(child: Text(l.failedToLoad)),
+            error: (_, _) => Center(child: Text(l.failedToLoad)),
             data: (entries) {
               final start = range.start;
               final months = [

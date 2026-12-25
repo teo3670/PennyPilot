@@ -33,7 +33,7 @@ class PrivacyAuditScreen extends ConsumerWidget {
               title: Text(l.accounts),
               subtitle: Text(accounts.when(
                   loading: () => 'Checking saved connections…',
-                  error: (_, __) => 'Could not load accounts.',
+                  error: (_, _) => 'Could not load accounts.',
                   data: (list) => list.isEmpty
                       ? l.noAccountsConnected
                       : list.map((a) => a.provider.label).join(', ')))),

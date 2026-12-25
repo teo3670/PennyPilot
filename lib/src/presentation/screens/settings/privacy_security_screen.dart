@@ -77,7 +77,7 @@ class PrivacySecurityScreen extends ConsumerWidget {
                     color: theme.colorScheme.primary,
                   ),
                 ),
-                error: (_, __) => SwitchListTile(
+                error: (_, _) => SwitchListTile(
                   title: Text(l10n.biometricLock),
                   subtitle: Text(l10n.biometricLockUnavailableSubtitle),
                   value: isBiometric,
