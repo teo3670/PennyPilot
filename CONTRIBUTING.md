@@ -60,6 +60,8 @@ Keep pull requests focused. If you're planning a larger change, consider opening
 
 Follow the official [Effective Dart Style Guide](https://dart.dev/guides/language/effective-dart/style).
 
+`flutter analyze --no-fatal-infos` must pass. Fix errors and warnings, and do not add new infos. The remaining infos all come from Flutter moving Material widgets to the separate `material_ui` package. They stay until the other packages in the project have moved too, because the old and new theme classes are not interchangeable.
+
 ## Development Setup
 
 ### 1. Clone the Repository

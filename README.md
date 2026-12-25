@@ -107,7 +107,7 @@ bash tool/generate_isar.sh
 flutter gen-l10n
 
 # Check
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
 
 # Run
@@ -124,7 +124,7 @@ See [docs/RELEASE.md](docs/RELEASE.md) for release signing, tagging and how Andr
 
 1. Fork the repo
 2. Create a feature branch
-3. Make sure `flutter analyze` and `flutter test` pass
+3. Make sure `flutter analyze --no-fatal-infos` and `flutter test` pass
 4. Open a PR
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for details and the [Code of Conduct](CODE_OF_CONDUCT.md).
