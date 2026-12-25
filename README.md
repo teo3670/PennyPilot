@@ -77,7 +77,7 @@ Android bundles these recognition models, so scanning works offline:
 - **ML Kit**: Latin, Chinese, Japanese, Korean and Devanagari scripts
 - **Tesseract**: Greek with English
 
-Automatic mode picks a model from the app language and retries with a second one if the result looks uncertain. It does not try every script, so choose the script by hand for a receipt in another language. Cyrillic, Arabic, Hebrew, Thai and other scripts are not supported. PDF receipts are read with the Latin model only. Handwriting and low-contrast prints often need manual correction.
+Automatic mode picks a model from the app language and retries with a second one if the result looks uncertain. It does not try every script, so choose the script by hand for a receipt in another language. Cyrillic, Arabic, Hebrew, Thai and other scripts are not supported. PDF receipts and the scanner on the Intelligence screen use the Latin model only. Handwriting and low-contrast prints often need manual correction.
 
 ## Tech stack
 
