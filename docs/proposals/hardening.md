@@ -1,7 +1,7 @@
 # Hardening proposals
 
-Status: **proposals only**. Nothing here has been implemented. Each section
-ends with the decision that is needed.
+Status: **proposals only**. Nothing here has been implemented unless it is
+marked as done. Each section ends with the decision that is needed.
 
 ## 1. Package ID migration
 
@@ -129,9 +129,9 @@ before this ships. It currently seeds one purchase.
 
 The design is sound. These are the gaps, most important first.
 
-1. **Unneeded permissions.** `nearby_connections` is not imported anywhere, but
-   it adds precise location, Bluetooth and Wi-Fi control permissions to the
-   release APK. Remove the package.
+1. **Unneeded permissions (done).** The unused `nearby_connections` package added
+   precise location, Bluetooth and Wi-Fi control permissions to the release APK.
+   It has been removed.
 2. **Do not upgrade `flutter_secure_storage` casually.** From version 10,
    `resetOnError` defaults to true. One failed read would delete the database key
    and make the ledger unreadable. Set `resetOnError: false`, test the automatic
@@ -155,7 +155,7 @@ The design is sound. These are the gaps, most important first.
 9. **CI builds from `main` fall back to the debug key**, so they cannot be
    installed over a release. Give them a separate application ID suffix.
 
-**Decision:** which items to schedule. Items 1, 3, 6 and 8 are small.
+**Decision:** which items to schedule. Items 3, 6 and 8 are small.
 
 ## 4. OCR and ML packages
 
@@ -178,11 +178,9 @@ Replacing the Intelligence scanner also removes the last code that writes new
 rows to Drift, which makes proposal 2 simpler. It saves results without review
 today, while the main scanner asks the user to confirm.
 
-Other declared packages that no Dart code imports: `cupertino_icons`,
-`flutter_hooks`, `googleapis_auth`, `introduction_screen`, `isolate_agents`,
-`json_annotation`, `json_serializable`, `lottie` and `nearby_connections`.
-`flutter_hooks` still comes in through `hooks_riverpod`. The app uses no hooks,
-so moving to plain `flutter_riverpod` would drop both.
+Packages that no code imported have already been removed. `flutter_hooks` still
+comes in through `hooks_riverpod`. The app uses no hooks, so moving to plain
+`flutter_riverpod` would drop both.
 
-**Decision:** approve dropping `tflite_flutter` and `mediapipe_genai`, replacing
-the Intelligence scanner, and removing the unused packages.
+**Decision:** approve dropping `tflite_flutter` and `mediapipe_genai`, and
+replacing the Intelligence scanner.
