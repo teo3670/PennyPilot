@@ -6,7 +6,6 @@ import 'package:pennypilot/src/data/models/subscription_model.dart';
 import 'package:pennypilot/src/services/merchant_normalization_service.dart';
 import 'package:pennypilot/src/services/subscription_intelligence_service.dart';
 import 'package:pennypilot/src/services/receipt_extraction_service.dart';
-import 'package:pennypilot/src/services/llm_extraction_service.dart';
 import 'package:pennypilot/src/services/categorization_service.dart';
 import 'package:pennypilot/src/services/startup_service.dart';
 import 'package:pennypilot/src/services/insights_service.dart';
@@ -20,14 +19,8 @@ export 'package:pennypilot/src/presentation/providers/database_provider.dart';
 final startupServiceProvider = Provider<StartupService>((ref) {
   final merchantService = ref.watch(merchantNormalizationServiceProvider);
   final categorizationService = ref.watch(categorizationServiceProvider);
-  final llmService = ref.watch(llmExtractionServiceProvider);
 
-  return StartupService(merchantService, categorizationService, llmService);
-});
-
-// LLM Extraction service provider
-final llmExtractionServiceProvider = Provider<LLMExtractionService>((ref) {
-  return LLMExtractionService();
+  return StartupService(merchantService, categorizationService);
 });
 
 // Categorization service provider
@@ -56,9 +49,8 @@ final subscriptionIntelligenceServiceProvider =
 final receiptExtractionServiceProvider =
     Provider<ReceiptExtractionService>((ref) {
   final merchantService = ref.watch(merchantNormalizationServiceProvider);
-  final llmService = ref.watch(llmExtractionServiceProvider);
 
-  return ReceiptExtractionService(merchantService, llmService);
+  return ReceiptExtractionService(merchantService);
 });
 
 // Insights service provider

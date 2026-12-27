@@ -159,20 +159,22 @@ The design is sound. These are the gaps, most important first.
 
 ## 4. OCR and ML packages
 
-Sizes are compressed bytes in the arm64 release APK (61.4 MB in total).
+Sizes are compressed bytes in the arm64 release APK, which was 61.4 MB when measured.
 
 | Package | Used | Size | Recommendation |
 | --- | --- | --- | --- |
 | `google_mlkit_text_recognition` and the native ML Kit scripts | Yes. Main scanner and PDF receipts | about 14.7 MB | Keep |
 | Tesseract (native, Greek and English) | Yes. Only engine here that reads Greek | about 10.2 MB | Keep. ML Kit has no Greek model. Download on demand if size matters. |
 | `receipt_recognition` | Yes, but only by the scanner on the Intelligence screen | small, Dart only | Replace with the main scanner, then drop |
-| `tflite_flutter` | No. The provider is never read and its model file is not in the repository. Discontinued. | about 7.2 MB | Drop |
-| `mediapipe_genai` 0.0.1 | No. Startup looks for a Gemma model that nothing installs. No native library is in the APK. Discontinued. | Dart only | Drop. Reconsider its successor if on-device LLM extraction becomes a goal. |
 
-Dropping `tflite_flutter` saves about 12% of the APK. It may also allow turning
-AGP's built-in Kotlin back on and removing `android.uniquePackageNames=false`,
-which exists for the TensorFlow Lite libraries. That would unblock
-`file_picker` 11.
+`tflite_flutter` and `mediapipe_genai` **(done)** have been removed. Neither could
+run, because no model shipped with the app, and both are discontinued. The arm64
+APK went from 61.7 MB to 54.4 MB. Their Android workaround,
+`android.uniquePackageNames=false`, is gone too. If on-device LLM extraction
+becomes a goal, look at the successor of `mediapipe_genai`.
+
+The next step to unblock `file_picker` 11 is turning AGP's built-in Kotlin back
+on. That has not been tried yet.
 
 Replacing the Intelligence scanner also removes the last code that writes new
 rows to Drift, which makes proposal 2 simpler. It saves results without review
@@ -182,5 +184,4 @@ Packages that no code imported have already been removed. `flutter_hooks` still
 comes in through `hooks_riverpod`. The app uses no hooks, so moving to plain
 `flutter_riverpod` would drop both.
 
-**Decision:** approve dropping `tflite_flutter` and `mediapipe_genai`, and
-replacing the Intelligence scanner.
+**Decision:** approve replacing the Intelligence scanner.

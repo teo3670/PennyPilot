@@ -3,12 +3,6 @@
 -keep class io.flutter.plugins.** { *; }
 -dontwarn io.flutter.**
 
-# TensorFlow Lite
--keep class org.tensorflow.lite.** { *; }
--keep class com.google.android.gms.tflite.** { *; }
--dontwarn org.tensorflow.lite.**
--dontwarn com.google.android.gms.tflite.**
-
 # ML Kit
 -dontwarn com.google.mlkit.vision.text.chinese.**
 -dontwarn com.google.mlkit.vision.text.devanagari.**

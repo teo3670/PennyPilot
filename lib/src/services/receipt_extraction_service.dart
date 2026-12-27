@@ -1,17 +1,13 @@
-import 'package:logging/logging.dart';
 import 'package:pennypilot/src/data/models/transaction_model.dart';
 import 'package:pennypilot/src/data/models/receipt_line_item_model.dart';
 import 'package:pennypilot/src/services/merchant_normalization_service.dart';
-import 'package:pennypilot/src/services/llm_extraction_service.dart';
 
 part 'receipt_photo.dart';
 
 class ReceiptExtractionService {
   final MerchantNormalizationService _merchantService;
-  final LLMExtractionService? _llmService;
-  final _logger = Logger('ReceiptExtractionService');
 
-  ReceiptExtractionService(this._merchantService, [this._llmService]);
+  ReceiptExtractionService(this._merchantService);
 
   /// Extract receipt data from email content
   Future<ExtractionResult> extractReceiptData({
@@ -23,7 +19,6 @@ class ReceiptExtractionService {
   }) async {
     final result = ExtractionResult();
 
-    // 1. Try Deterministic Extraction (Regex-based)
     final merchantExtraction =
         _extractMerchant(emailSubject, emailSender, emailBody);
     result.rawMerchantName = merchantExtraction.name;
@@ -46,19 +41,6 @@ class ReceiptExtractionService {
     final lineItems = _extractLineItems(emailBody);
     result.lineItems = lineItems;
     result.hasLineItems = lineItems.isNotEmpty;
-
-    // 2. If confidence is low, try LLM Extraction
-    if (_llmService != null &&
-        (result.merchantConfidence == ConfidenceLevel.low ||
-            result.totalAmount == 0)) {
-      _logger.info('Confidence low, trying LLM extraction...');
-      final llmResult =
-          await _llmService.extractFromText('$emailSubject\n\n$emailBody');
-
-      if (llmResult != null) {
-        _applyLLMResult(result, llmResult);
-      }
-    }
 
     // Normalize merchant name
     result.merchantName = await _merchantService
@@ -89,41 +71,6 @@ class ReceiptExtractionService {
         result.amountConfidence,
         result.dateConfidence);
     return result;
-  }
-
-  void _applyLLMResult(ExtractionResult result, LLMExtractionResult llm) {
-    if (llm.merchant != null && llm.merchant!.isNotEmpty) {
-      result.rawMerchantName = llm.merchant!;
-      result.merchantConfidence = ConfidenceLevel.medium;
-    }
-
-    if (llm.amount != null && llm.amount! > 0) {
-      result.totalAmount = llm.amount!;
-      result.amountConfidence = ConfidenceLevel.medium;
-    }
-
-    if (llm.date != null) {
-      result.date = llm.date!;
-      result.dateConfidence = ConfidenceLevel.medium;
-    }
-
-    if (llm.tax != null && llm.tax! > 0) {
-      result.taxAmount = llm.tax;
-    }
-
-    if (llm.items != null && llm.items!.isNotEmpty) {
-      result.lineItems = llm.items!.asMap().entries.map((entry) {
-        final idx = entry.key;
-        final item = entry.value;
-        return LineItemData(
-          description: item['description'] as String? ?? 'Unknown Item',
-          amount: (item['price'] as num?)?.toDouble() ?? 0.0,
-          type: LineItemType.item,
-          order: idx,
-        );
-      }).toList();
-      result.hasLineItems = true;
-    }
   }
 
   /// Extract merchant name from email

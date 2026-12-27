@@ -21,7 +21,7 @@ subprojects {
 }
 
 subprojects {
-    // Fix JVM target compatibility for all subprojects (e.g. tflite_flutter)
+    // Fix JVM target compatibility for all subprojects
     // This ensures both Java and Kotlin tasks use JVM 17
     afterEvaluate {
         if (plugins.hasPlugin("com.android.library")) {

@@ -85,7 +85,6 @@ Automatic mode picks a model from the app language and retries with a second one
 - Riverpod for state management
 - Drift and Isar collection codecs, with SQLCipher on Android
 - Google ML Kit and Tesseract for OCR
-- MediaPipe and TensorFlow Lite hooks exist in the code but are experimental. No model ships with the app, so they are inactive.
 
 ## Getting started
 

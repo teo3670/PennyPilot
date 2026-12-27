@@ -15,7 +15,7 @@ This document outlines the roadmap for improving PennyPilot, focusing on stabili
 ## 🟢 Phase 2: Intelligence & Extraction (Completed)
 *Goal: Improve the "Intelligence" in PennyPilot.*
 
-- [x] **On-Device LLM Integration**: Integrate MediaPipe LLM Inference with Gemma-2b for extracting merchants and amounts.
+- [ ] **On-Device LLM Integration**: Removed. The MediaPipe code never ran because no model shipped, and the package is discontinued.
 - [x] **Deterministic Fallbacks**: Improve regex-based extraction for common providers.
 - [x] **Subscription Detection**: Logic to categorize recurring transactions and predict billing dates.
 - [x] **HTML Cleaning**: Refine HTML-to-Text stripping logic.
