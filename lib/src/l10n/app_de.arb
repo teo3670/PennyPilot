@@ -76,6 +76,7 @@
   "wipeCancel": "Abbrechen",
   "wipeConfirmAction": "ALLES LÖSCHEN",
   "wipeSuccessMessage": "Alle Daten wurden gelöscht.",
+  "wipeFailedMessage": "Einige Daten konnten nicht gelöscht werden. Bitte versuchen Sie es erneut.",
   "privacyAudit": "Datenschutz-Audit",
   "rescanEmails": "E-Mails erneut scannen",
   "scanningEmails": "E-Mails werden gescannt...",

@@ -77,9 +77,6 @@ does not support.
 - Both stores have their own categories and IDs, so `ledger_provider.dart`
   merges two lists for every screen.
 - Export, sync and wipe must each handle both stores.
-- "Delete all data" clears tables in `pennypilot_v2.db` and the object store but
-  leaves the older `pennypilot.sqlite` and `pennypilot.db` files on disk if they
-  exist.
 - Isar needs its own code generator setup (`tool/generate_isar.sh`).
 
 ### Recommendation
@@ -136,9 +133,10 @@ The design is sound. These are the gaps, most important first.
    `resetOnError` defaults to true. One failed read would delete the database key
    and make the ledger unreadable. Set `resetOnError: false`, test the automatic
    cipher migration on a device with existing data, and only then upgrade.
-3. **"Delete all data" is incomplete.** Delete the old database files, the
-   encrypted files and the key itself. Create a new key afterwards. Removing the
-   key makes any leftover data unreadable.
+3. **"Delete all data" was incomplete (done).** It now closes the databases,
+   deletes every database file, the encryption key, mail accounts, settings and
+   cached receipt photos, then restarts the app. An interrupted wipe finishes on
+   the next launch. Not yet tested on a phone.
 4. **App content can appear in screenshots and the recent apps view.** Set
    `FLAG_SECURE` while the biometric lock or masking is on.
 5. **The biometric lock is a screen, not a key.** The database opens before the
@@ -155,7 +153,7 @@ The design is sound. These are the gaps, most important first.
 9. **CI builds from `main` fall back to the debug key**, so they cannot be
    installed over a release. Give them a separate application ID suffix.
 
-**Decision:** which items to schedule. Items 3, 6 and 8 are small.
+**Decision:** which items to schedule. Items 6 and 8 are small.
 
 ## 4. OCR and ML packages
 

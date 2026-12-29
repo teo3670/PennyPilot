@@ -76,6 +76,7 @@
   "wipeCancel": "Άκυρο",
   "wipeConfirmAction": "ΔΙΑΓΡΑΦΗ ΤΩΝ ΠΑΝΤΩΝ",
   "wipeSuccessMessage": "Όλα τα δεδομένα διαγράφηκαν.",
+  "wipeFailedMessage": "Ορισμένα δεδομένα δεν διαγράφηκαν. Δοκιμάστε ξανά.",
   "privacyAudit": "Έλεγχος Απορρήτου",
   "rescanEmails": "Επανασάρωση Email",
   "scanningEmails": "Σάρωση email...",

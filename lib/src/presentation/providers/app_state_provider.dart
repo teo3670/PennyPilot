@@ -71,26 +71,6 @@ class AppStateNotifier extends StateNotifier<AppState> {
     await prefs.setString('lastAppVersion', version);
     state = state.copyWith(lastAppVersion: version);
   }
-
-  /// Factory reset - clears all app state
-  Future<void> factoryResetAppState() async {
-    await prefs.remove('renewalAlerts');
-    await prefs.remove('hasCompletedOnboarding');
-    await prefs.remove('hasSelectedLanguage');
-    await prefs.remove('lastAppVersion');
-    await prefs.remove('firstLaunchDate');
-    await prefs.remove('currencyCode');
-    await prefs.remove('languageCode');
-
-    state = const AppState(
-      hasCompletedOnboarding: false,
-      hasSelectedLanguage: false,
-      lastAppVersion: null,
-      firstLaunchDate: null,
-      currencyCode: 'USD',
-      languageCode: null,
-    );
-  }
 }
 
 /// Immutable state for app-level settings

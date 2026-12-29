@@ -96,8 +96,7 @@ void main() {
       await folder.delete(recursive: true);
     }
   });
-  test('CSV and confirmed reset cover Drift and Isar in a disposable directory',
-      () async {
+  test('CSV covers Drift and Isar in a disposable directory', () async {
     final folder = await Directory.systemTemp.createTemp('pilot-local-check');
     final original = PathProviderPlatform.instance;
     PathProviderPlatform.instance = SandboxPaths(folder.path);
@@ -121,9 +120,6 @@ void main() {
       expect(csv, contains('Scan Market'));
       expect(csv, contains("'=Sample()"));
       expect(csv, contains('Income,manual'));
-      await backup.nuclearWipe();
-      expect(await db.transactionModels.count(), 0);
-      expect(await scans.select(scans.transactions).get(), isEmpty);
     } finally {
       await db.close(deleteFromDisk: true);
       await scans.close();

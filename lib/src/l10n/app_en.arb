@@ -111,6 +111,7 @@
   "wipeCancel": "Cancel",
   "wipeConfirmAction": "WIPE EVERYTHING",
   "wipeSuccessMessage": "All data has been wiped.",
+  "wipeFailedMessage": "Some data could not be deleted. Please try again.",
   "privacyAudit": "Privacy Audit",
   "rescanEmails": "Rescan Emails",
   "scanningEmails": "Scanning emails...",

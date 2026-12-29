@@ -6,7 +6,8 @@ import 'package:sqlite3/open.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 /// Keys live in a separate Keystore-backed namespace so disconnecting mail
-/// accounts never removes the database key. Never regenerate a lost key.
+/// accounts never removes the database key. Never regenerate a lost key. Only a
+/// full wipe replaces it, after deleting everything it protects.
 abstract final class Vault {
   static const _storage = FlutterSecureStorage(
       aOptions: AndroidOptions(
@@ -31,6 +32,16 @@ abstract final class Vault {
       throw StateError('Key verification failed');
     }
     return key;
+  }
+
+  /// Deletes the key as part of a full wipe. The encrypted files must already
+  /// be gone. The next call to [key] creates a new one.
+  static Future<void> forget() async {
+    await _storage.delete(key: 'ledger');
+    if (await _storage.read(key: 'ledger') != null) {
+      throw StateError('Key was not deleted');
+    }
+    _key = null;
   }
 
   static String _raw(String key) {

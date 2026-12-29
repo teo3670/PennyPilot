@@ -555,6 +555,12 @@ abstract class AppLocalizations {
   /// **'All data has been wiped.'**
   String get wipeSuccessMessage;
 
+  /// No description provided for @wipeFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Some data could not be deleted. Please try again.'**
+  String get wipeFailedMessage;
+
   /// No description provided for @privacyAudit.
   ///
   /// In en, this message translates to:

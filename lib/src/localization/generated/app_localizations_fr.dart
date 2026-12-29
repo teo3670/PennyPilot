@@ -264,6 +264,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wipeSuccessMessage => 'Toutes les données ont été effacées.';
 
   @override
+  String get wipeFailedMessage =>
+      'Certaines données n’ont pas pu être supprimées. Veuillez réessayer.';
+
+  @override
   String get privacyAudit => 'Audit de confidentialité';
 
   @override

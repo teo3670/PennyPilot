@@ -263,6 +263,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get wipeSuccessMessage => 'Όλα τα δεδομένα διαγράφηκαν.';
 
   @override
+  String get wipeFailedMessage =>
+      'Ορισμένα δεδομένα δεν διαγράφηκαν. Δοκιμάστε ξανά.';
+
+  @override
   String get privacyAudit => 'Έλεγχος Απορρήτου';
 
   @override

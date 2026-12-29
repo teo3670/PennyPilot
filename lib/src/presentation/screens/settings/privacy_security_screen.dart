@@ -1,12 +1,10 @@
 import 'dart:async';
-import '../../widgets/renewal_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pennypilot/src/presentation/providers/privacy_provider.dart';
 import 'package:pennypilot/src/presentation/providers/backup_provider.dart';
-import 'package:pennypilot/src/services/auth_service.dart';
-import 'package:pennypilot/src/presentation/providers/app_state_provider.dart';
-import 'package:pennypilot/src/services/secure_storage_service.dart';
+import 'package:pennypilot/src/data/local/data_wipe.dart';
+import 'package:pennypilot/src/presentation/screens/settings/wipe_screen.dart';
 import 'package:pennypilot/src/localization/generated/app_localizations.dart';
 
 class PrivacySecurityScreen extends ConsumerWidget {
@@ -193,35 +191,11 @@ class PrivacySecurityScreen extends ConsumerWidget {
                     ? null
                     : () async {
                         setState(() => isLoading = true);
+                        final startWipe = ref.read(startWipeProvider);
+                        final locale = Localizations.localeOf(context);
                         try {
-                          await ref.read(backupServiceProvider).nuclearWipe();
-                          ref.read(renewalEnabledProvider.notifier).state =
-                              false;
-                          await ref
-                              .read(authServiceProvider.notifier)
-                              .signOut();
-                          await ref
-                              .read(privacyServiceProvider)
-                              .resetPrivacySettings();
-                          ref.read(isLocalOnlyModeProvider.notifier).state =
-                              false;
-                          ref.read(isBiometricEnabledProvider.notifier).state =
-                              false;
-                          ref
-                              .read(isSensitiveDataMaskedProvider.notifier)
-                              .state = false;
-                          await ref
-                              .read(appStateProvider.notifier)
-                              .factoryResetAppState();
-                          await ref
-                              .read(secureStorageServiceProvider.notifier)
-                              .deleteAll();
-                          if (context.mounted) {
-                            Navigator.pop(context);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(l10n.wipeSuccessMessage)),
-                            );
-                          }
+                          await DataWipe.request();
+                          startWipe(locale);
                         } catch (e) {
                           debugPrint('Nuclear wipe failed: $e');
                           if (context.mounted) {

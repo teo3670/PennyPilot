@@ -7,7 +7,7 @@ part of 'secure_storage_service.dart';
 // **************************************************************************
 
 String _$secureStorageServiceHash() =>
-    r'd0f7a46604de01bcbe9794153e8e39156e076b9f';
+    r'95308365c315a8e334c10383ac00f6235dd9ee4d';
 
 /// See also [SecureStorageService].
 @ProviderFor(SecureStorageService)

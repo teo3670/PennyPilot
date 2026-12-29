@@ -263,6 +263,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wipeSuccessMessage => 'All data has been wiped.';
 
   @override
+  String get wipeFailedMessage =>
+      'Some data could not be deleted. Please try again.';
+
+  @override
   String get privacyAudit => 'Privacy Audit';
 
   @override

@@ -1,13 +1,17 @@
 import 'package:workmanager/workmanager.dart';
+import '../data/local/data_wipe.dart';
 import '../data/local/database_service.dart';
 import 'categorization_service.dart';
 import 'subscription_intelligence_service.dart';
+
+const subscriptionTaskName = 'subscription-intelligence';
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     if (task != 'subscription-intelligence-task') return true;
     try {
+      if (await DataWipe.isPending()) return true;
       final db = await DatabaseService().db;
       try {
         await SubscriptionIntelligenceService(db, CategorizationService(db))

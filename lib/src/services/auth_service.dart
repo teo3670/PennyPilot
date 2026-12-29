@@ -274,16 +274,4 @@ class AuthService extends AsyncNotifier<List<MailAccount>> {
       await _google.signOut();
     }
   }
-
-  Future<void> signOut() async {
-    for (final provider in MailProvider.values) {
-      await _storage.delete(_key(provider));
-    }
-    state = const AsyncData([]);
-    try {
-      await _google.signOut();
-    } on PlatformException {
-      // Local credentials are gone even when Google Play Services is offline.
-    }
-  }
 }

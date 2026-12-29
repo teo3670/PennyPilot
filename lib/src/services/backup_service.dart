@@ -76,30 +76,4 @@ class BackupService {
       rethrow;
     }
   }
-
-  /// The "Nuclear Option": Delete all data
-  Future<void> nuclearWipe() async {
-    try {
-      _logger.warning('EXECUTING NUCLEAR WIPE');
-
-      await _db.transaction(() async {
-        await _db.delete(_db.splits).go();
-        await _db.delete(_db.receipts).go();
-        await _db.delete(_db.transactions).go();
-        await _db.delete(_db.subscriptions).go();
-        await _db.delete(_db.mappings).go();
-        await _db.delete(_db.budgets).go();
-        await _db.delete(_db.categories).go();
-      });
-      await _isar.writeTxn(() => _isar.clear());
-      final exported = File(
-          '${(await getTemporaryDirectory()).path}/pennypilot_transactions.csv');
-      if (await exported.exists()) await exported.delete();
-
-      _logger.info('Nuclear wipe complete');
-    } catch (e) {
-      _logger.severe('Nuclear wipe failed', e);
-      rethrow;
-    }
-  }
 }
